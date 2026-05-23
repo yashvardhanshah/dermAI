@@ -43,10 +43,13 @@ def load_model(model_path: str = "skin_disease_classifier.pkl") -> bool:
         return False
     try:
         import pathlib
-        temp = pathlib.PosixPath
-        pathlib.PosixPath = pathlib.WindowsPath
-        _learner = load_learner(MODEL_PATH, cpu=True)
-        pathlib.PosixPath = temp
+        if hasattr(pathlib, 'WindowsPath'):
+            temp = pathlib.PosixPath
+            pathlib.PosixPath = pathlib.WindowsPath
+            _learner = load_learner(MODEL_PATH, cpu=True)
+            pathlib.PosixPath = temp
+        else:
+            _learner = load_learner(MODEL_PATH, cpu=True)
         print(f"Model loaded successfully from {MODEL_PATH}")
         return True
     except Exception as exc:
@@ -90,5 +93,9 @@ def predict_image(image_bytes: bytes):
     for lbl, prob in top3:
         info = DISEASE_INFO.get(lbl, {})
         friendly = info.get("friendly_name", lbl)
-        results.append((lbl, friendly, round(float(prob), 4)))
+        results.append({
+            "medical_name": lbl,
+            "friendly_name": friendly,
+            "confidence": round(float(prob), 4)
+        })
     return results
