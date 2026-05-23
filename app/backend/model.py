@@ -43,15 +43,11 @@ def load_model(model_path: str = "skin_disease_classifier.pkl") -> bool:
         return False
     try:
         import pathlib
-        print(f"DEBUG: Loading from {MODEL_PATH}", flush=True)
-        print(f"DEBUG: File exists: {MODEL_PATH.exists()}", flush=True)
-        if hasattr(pathlib, 'WindowsPath'):
-            temp = pathlib.PosixPath
-            pathlib.PosixPath = pathlib.WindowsPath
-            _learner = load_learner(MODEL_PATH, cpu=True)
-            pathlib.PosixPath = temp
-        else:
-            _learner = load_learner(MODEL_PATH, cpu=True)
+        import platform
+        print(f"DEBUG: Platform: {platform.system()}", flush=True)
+        # Patch WindowsPath to PosixPath for Linux loading
+        pathlib.WindowsPath = pathlib.PosixPath
+        _learner = load_learner(MODEL_PATH, cpu=True)
         print(f"Model loaded successfully from {MODEL_PATH}", flush=True)
         return True
     except Exception as exc:
