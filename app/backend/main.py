@@ -36,7 +36,9 @@ MODEL_PATH = os.path.abspath(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    load_model(MODEL_PATH)
+    result = load_model(MODEL_PATH)
+    print(f"STARTUP: load_model returned {result}", flush=True)
+    print(f"STARTUP: model_loaded={is_model_loaded()}", flush=True)
     yield
 
 
