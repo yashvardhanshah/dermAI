@@ -88,8 +88,12 @@ async def predict(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Prediction failed.")
 
     results = [
-        PredictionResult(label=lbl, friendly_name=friendly, confidence=conf)
-        for lbl, friendly, conf in top3
+    PredictionResult(
+        label=p["medical_name"],
+        friendly_name=p["friendly_name"],
+        confidence=p["confidence"],
+    )
+    for p in top3
     ]
     return PredictResponse(top3=results)
 
