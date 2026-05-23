@@ -88,7 +88,7 @@ with left:
 
     if uploaded:
         img = Image.open(uploaded)
-        st.image(img, caption=f"Uploaded: {uploaded.name}", use_container_width=True)
+        st.image(img, caption=f"Uploaded: {uploaded.name}", use_column_width=True)
         st.markdown(f"""
         <div style="background:#161b22;border:1px solid #30363d;border-radius:8px;
                     padding:0.6rem 0.9rem;margin-top:0.5rem;font-size:0.8rem;color:#8b949e;">
