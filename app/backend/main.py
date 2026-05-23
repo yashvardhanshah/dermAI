@@ -71,9 +71,7 @@ _executor = ThreadPoolExecutor(max_workers=1)
 async def predict(file: UploadFile = File(...)):
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(status_code=415, detail=f"Unsupported format '{file.content_type}'.")
-    if not is_model_loaded():
-        raise HTTPException(status_code=503, detail="Model not loaded. Try again shortly.")
-
+    
     raw = await file.read()
     if len(raw) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Image too large. Maximum 15 MB.")
