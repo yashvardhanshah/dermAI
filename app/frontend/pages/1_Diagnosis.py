@@ -125,9 +125,21 @@ with right:
     if uploaded and analyze:
         with st.spinner("Analyzing... running inference on 448×448 input..."):
             try:
+                # Wait for model to be ready
+                for i in range(6):
+                    try:
+                        health = requests.get(f"{API_URL}/health", timeout=5)
+                        if health.json().get("model_loaded"):
+                            break
+                    except:
+                        pass
+                    if i < 5:
+                        st.toast(f"Model warming up... ({i+1}/6)")
+                        import time; time.sleep(5)
+                
                 uploaded.seek(0)
                 files = {"file": (uploaded.name, uploaded, uploaded.type)}
-                resp = requests.post(f"{API_URL}/predict", files=files, timeout=30)
+                resp = requests.post(f"{API_URL}/predict", files=files, timeout=60)
                 resp.raise_for_status()
                 data = resp.json()
 
