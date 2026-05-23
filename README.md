@@ -2,7 +2,7 @@
 title: DermAI Skin Disease Classifier
 emoji: 🔬
 colorFrom: blue
-colorTo: cyan
+colorTo: blue
 sdk: docker
 pinned: false
 license: mit
