@@ -1,5 +1,5 @@
 # ── Base image ────────────────────────────────────────────────────────────────
-FROM python:3.10-slim
+FROM python:3.12-slim
 # Cache bust: v3
 
 ENV PYTHONUNBUFFERED=1 \
